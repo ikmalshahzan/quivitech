@@ -130,8 +130,17 @@ button{cursor:pointer}
   text-wrap: balance;
 }
 
-.journey-statement p span {
-  display: inline-block;
+.journey-statement p + p {
+  margin-top: 0.65em;
+}
+
+.journey-statement strong,
+.journey-word {
+  color: var(--accent);
+}
+
+.journey-word {
+  color: var(--ink, #161616);
 }
 
 @media (min-width: 901px) {
@@ -659,9 +668,9 @@ h1, h2, h3, h4, h5, h6 {
   background-repeat: no-repeat;
 }
 
-.eco-build { --eco-tone: #f5e6d7; }
-.eco-plus { --eco-tone: #e9e4ec; }
-.eco-merch { --eco-tone: #f8e4ee; }
+.eco-build { --eco-tone: #f5e6d7; --eco-title-color: var(--craft); }
+.eco-plus { --eco-tone: #e9e4ec; --eco-title-color: var(--plus); }
+.eco-merch { --eco-tone: #f8e4ee; --eco-title-color: var(--merch); }
 
 .home-ecosystem .eco-card {
   display: grid;
@@ -673,6 +682,7 @@ h1, h2, h3, h4, h5, h6 {
 .home-ecosystem .eco-photo {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   grid-area: 1 / 2;
   display: grid;
   place-items: center;
@@ -690,17 +700,21 @@ h1, h2, h3, h4, h5, h6 {
   content: "";
 }
 
-.home-ecosystem .eco-photo img {
+.home-ecosystem .eco-mascot {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   transform: scale(.78);
+  transform-origin: center;
   transition: transform .4s cubic-bezier(.22, .61, .36, 1);
 }
 
-.home-ecosystem .eco-card:is(:hover, :focus-visible) img {
-  transform: scale(1);
+.home-ecosystem .eco-card:is(:hover, :focus-visible) .eco-mascot {
+  transform: translate(calc(34% - 10px), calc(34% - 10px)) scale(.32);
 }
 
 .home-ecosystem .eco-copy {
@@ -708,7 +722,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(16px, 2.5vw, 34px);
+  padding: clamp(22px, 3vw, 42px);
 }
 
 .home-ecosystem .eco-copy > span,
@@ -722,6 +736,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .home-ecosystem .eco-copy h3 {
   margin: 16px 0 5px;
+  font-size: clamp(24px, 3.25vw, 44px);
+}
+
+.eco-title-accent {
+  color: color-mix(in srgb, var(--eco-title-color) 65%, var(--ink));
 }
 
 .home-ecosystem .eco-copy p {
@@ -771,11 +790,39 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  transform: scale(.92);
+  transform-origin: center;
+}
+
+.experience-card .experience-act-image {
+  --experience-photo-fade: to right;
+  mask-image: linear-gradient(var(--experience-photo-fade), transparent, #000 36%), linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
+@media (min-width: 761px) {
+  .experience-stack .experience-card:nth-child(even) .experience-art {
+    grid-area: 1 / 1;
+  }
+
+  .experience-stack .experience-card:nth-child(even) .experience-copy {
+    grid-area: 1 / 2;
+  }
+
+  .experience-card:nth-child(even) .experience-act-image {
+    --experience-photo-fade: to left;
+  }
 }
 
 @media (max-width: 900px) {
   .experience-card .experience-art { min-height: 200px; }
+}
+
+@media (max-width: 760px) {
+  .experience-card .experience-act-image {
+    --experience-photo-fade: to bottom;
+  }
 }
 
 .editorial-home .experience.section {
@@ -1607,4 +1654,38 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 760px) {
   .frostbyte-feature { grid-template-columns: 1fr; }
   .frostbyte-slide { min-height: clamp(440px, 70svh, 640px); }
+}
+
+.home-ecosystem {
+  isolation: isolate;
+  background: #fff;
+}
+
+.home-ecosystem .editorial-heading {
+  position: relative;
+  z-index: 2;
+}
+
+.home-ecosystem .editorial-heading h2 {
+  width: fit-content;
+}
+
+.home-ecosystem .eco-service-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to left, #000 44%, #000b 70%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.home-ecosystem .eco-card:is(:hover, :focus-visible) .eco-service-photo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-ecosystem :is(.eco-service-photo, .eco-mascot) { transition: none; }
 }
