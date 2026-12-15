@@ -1,0 +1,101 @@
+import React, {useId, useState} from 'react';
+import reviews from '../pages/customer-reviews.json';
+
+const kiwiAssets = [
+ 'journey-first.svg', 'ecosystem-craft.svg', 'quivi-serve.svg', 'ecosystem-plus.svg',
+ 'quivi-care.svg', 'ecosystem-merch.svg', 'quivi-thread.svg', 'journey-second.svg',
+];
+
+export default function CustomerReviewRibbon() {
+ const panelId = useId();
+ const [hovered, setHovered] = useState(null);
+ const [selected, setSelected] = useState(null);
+ const [lastIndex, setLastIndex] = useState(null);
+ const activeIndex = hovered ?? selected;
+ const review = reviews[activeIndex ?? lastIndex];
+ const isOpen = activeIndex !== null;
+
+ if (!reviews.length) return null;
+
+ const close = () => {
+  setHovered(null);
+  setSelected(null);
+ };
+
+ const renderReview = (entry, index, duplicate) => (
+  <button
+   type="button"
+   className="review-ribbon-excerpt"
+   tabIndex={duplicate ? -1 : undefined}
+   aria-controls={panelId}
+   aria-expanded={activeIndex === index}
+   onPointerEnter={event => {
+    if (event.pointerType === 'mouse') {
+     setSelected(null);
+     setHovered(index);
+     setLastIndex(index);
+    }
+   }}
+   onPointerLeave={() => setHovered(null)}
+   onClick={() => {
+    if (hovered === index) return;
+    setLastIndex(index);
+    setSelected(current => current === index ? null : index);
+   }}
+  >
+   {entry.sample && <span className="review-sample-label">Sample review</span>}
+   {entry.excerpt}
+  </button>
+ );
+
+ const renderGroup = duplicate => Array.from({length: Math.max(reviews.length, kiwiAssets.length)}, (_, position) => {
+  const index = position % reviews.length;
+  return (
+   <div key={position} className="review-ribbon-item">
+    {renderReview(reviews[index], index, duplicate || position >= reviews.length)}
+    <span className="review-ribbon-kiwi" aria-hidden="true">
+     <img src={"./" + kiwiAssets[position % kiwiAssets.length]} alt="" decoding="async" />
+    </span>
+   </div>
+  );
+ });
+
+ return (
+  <section
+   aria-label="Customer reviews"
+   className="customer-review-ribbon"
+   data-paused={isOpen}
+   onKeyDown={event => {
+    if (event.key === 'Escape') close();
+   }}
+   onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) close();
+   }}
+  >
+   <div id={panelId} className="review-ribbon-panel" data-open={isOpen} aria-hidden={!isOpen}>
+    {review && (
+     <article className="review-ribbon-testimonial" data-photo={Boolean(review.photo)}>
+      {review.photo && <img src={review.photo} alt={review.photoAlt || 'Completed customer PC'} />}
+      <div className="review-ribbon-copy">
+       {review.sample && <p className="review-sample-label">Sample review · Fictional example</p>}
+       {review.rating && <p className="review-ribbon-rating">{review.rating} / 5 stars</p>}
+       <blockquote>{review.review}</blockquote>
+       {[review.firstName, review.location, review.service].filter(Boolean).length > 0 && (
+        <p>{[review.firstName, review.location, review.service].filter(Boolean).join(' · ')}</p>
+       )}
+       {review.specs && <p>{review.specs}</p>}
+      </div>
+     </article>
+    )}
+   </div>
+   <div className="review-ribbon-crossing">
+    <div className="review-ribbon-viewport">
+     <div className="review-ribbon-track">
+      <div className="review-ribbon-group">{renderGroup(false)}</div>
+      <div className="review-ribbon-group" aria-hidden="true">{renderGroup(true)}</div>
+     </div>
+    </div>
+   </div>
+  </section>
+ );
+}

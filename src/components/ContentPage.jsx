@@ -9,11 +9,13 @@ import {useLocation} from 'react-router-dom';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import pages from '../pages/content.json';
+import CustomerReviewRibbon from './CustomerReviewRibbon';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, ArrowUpRight, ArrowDownRight, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, Sparks, Star, Heart, Flash, ArrowSeparate};
 
 const contentOptions = {
  replace: ({attribs}) => {
+  if (attribs && Object.hasOwn(attribs, 'data-customer-review-ribbon')) return <CustomerReviewRibbon />;
   const name = attribs?.['data-icon'];
   if (!name || !Object.hasOwn(contentIcons, name)) return;
   const Icon = contentIcons[name];

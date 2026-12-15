@@ -1689,3 +1689,181 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .home-ecosystem :is(.eco-service-photo, .eco-mascot) { transition: none; }
 }
+
+.customer-review-ribbon {
+  position: relative;
+  z-index: 4;
+}
+
+.review-ribbon-crossing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(55px, 10vw, 156px);
+}
+
+.review-ribbon-crossing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% -3% auto;
+  height: clamp(58px, 8vw, 126px);
+  background: #e4ccc2;
+  transform: translateY(-50%) rotate(7deg);
+  pointer-events: none;
+}
+
+.review-ribbon-viewport {
+  overflow: hidden;
+  margin-inline: -2%;
+  padding-block: clamp(14px, 2.25vw, 32px);
+  background: var(--brand);
+  transform: rotate(-7deg);
+}
+
+.review-ribbon-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: review-ribbon-scroll 56s linear infinite;
+}
+
+.review-ribbon-group {
+  display: flex;
+  flex: 1 0 50%;
+  justify-content: space-around;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+  padding-inline: clamp(9px, 1.5vw, 27px);
+}
+
+.review-ribbon-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+}
+
+.review-ribbon-kiwi {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(42px, 6vw, 86px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6eeea;
+}
+
+.review-ribbon-kiwi img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.review-ribbon-excerpt {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 8px 0;
+  text-align: left;
+  font: 650 clamp(19px, 3.2vw, 50px)/1.15 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.review-ribbon-excerpt:hover { text-decoration: underline; }
+
+.customer-review-ribbon[data-paused="true"] .review-ribbon-track,
+.customer-review-ribbon:has(.review-ribbon-excerpt:focus-visible) .review-ribbon-track {
+  animation-play-state: paused;
+}
+
+.review-ribbon-panel {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 12px;
+  bottom: calc(100% - clamp(12px, 2vw, 32px));
+  width: min(580px, calc(100% - 24px));
+  margin-inline: auto;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+}
+
+.review-ribbon-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.review-ribbon-testimonial {
+  display: grid;
+  overflow: hidden;
+  background: #fffaf7;
+  border: 1px solid #e1d2cc;
+  border-radius: 22px;
+  box-shadow: 0 14px 42px #34211924;
+}
+
+.review-ribbon-testimonial[data-photo="true"] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.review-ribbon-testimonial img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-ribbon-copy {
+  min-width: 0;
+  padding: clamp(16px, 4vw, 32px);
+}
+
+.review-ribbon-copy blockquote {
+  margin: 0 0 12px;
+  font-size: clamp(16px, 2.4vw, 23px);
+  line-height: 1.45;
+}
+
+.review-ribbon-copy p {
+  margin: 4px 0 0;
+}
+
+.review-ribbon-rating {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+@keyframes review-ribbon-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 520px) {
+  .review-ribbon-testimonial[data-photo="true"] { grid-template-columns: 1fr; }
+  .review-ribbon-testimonial img { height: 120px; }
+  .review-ribbon-excerpt { max-width: 85vw; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-ribbon-viewport { overflow-x: auto; }
+  .review-ribbon-track { animation: none; min-width: 100%; }
+  .review-ribbon-group[aria-hidden="true"] { display: none; }
+  .review-ribbon-panel { transition: none; }
+}
+
+.review-sample-label {
+  color: #65453e;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.review-ribbon-excerpt .review-sample-label {
+  display: block;
+  color: #fff;
+  margin-block-end: 4px;
+}
+
+.review-ribbon-copy .review-sample-label {
+  margin-block-end: 8px;
+}

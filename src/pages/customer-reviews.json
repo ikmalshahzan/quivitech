@@ -1,0 +1,23 @@
+[
+  {
+    "sample": true,
+    "excerpt": "The build came out exactly how I pictured it.",
+    "review": "I wanted a quiet PC that could handle gaming and editing. The team walked me through the parts, and the finished build came out exactly how I pictured it. The cable management was a nice bonus.",
+    "service": "Custom PC build",
+    "specs": "Example specs · Ryzen 7 7700 · GeForce RTX 4070",
+    "photo": "./ecosystem-craft-photo.png",
+    "photoAlt": "Illustrative PC build used in this sample testimonial"
+  },
+  {
+    "sample": true,
+    "excerpt": "Much quieter after the clean lah.",
+    "review": "My PC was getting loud every time I opened a game. After the clean, it sounded much quieter lah. I also appreciated the explanation of what was causing the noise.",
+    "service": "PC cleaning and maintenance"
+  },
+  {
+    "sample": true,
+    "excerpt": "I could keep most of my existing parts.",
+    "review": "I thought I needed a whole new setup. They explained which parts were still fine and what was actually worth upgrading. That made it much easier to stay within budget.",
+    "service": "PC upgrade advice"
+  }
+]
