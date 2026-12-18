@@ -854,7 +854,6 @@ h1, h2, h3, h4, h5, h6 {
 .end-question .quote-cta-title {
   font-size: clamp(18px, 3.3vw, 44px);
   line-height: 1.1;
-  white-space: nowrap;
 }
 
 .quote-cta-intro {
