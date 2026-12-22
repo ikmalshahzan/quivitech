@@ -4,7 +4,7 @@ import './craft.css';
 import useEditorialReveal from './useEditorialReveal';
 import DeskScene from './DeskScene';
 import {enquiryLink} from './enquiry';
-import {ArrowUpRight, NavArrowDown} from 'iconoir-react';
+import ArrowIcon from './ArrowIcon';
 
 const personalities = [
  ['Gamer','Just one more game.',"Whether you're chasing frames, climbing ranks or getting lost in another world, we'll craft a PC that keeps up with every adventure.",'#b71c38',['Controller','Headset','Keyboard','Mouse']],
@@ -96,14 +96,14 @@ function Support() {
    onPointerEnter={event=>{if(event.pointerType==='mouse')setActive(i);}}>
    <h3><button type="button" aria-expanded={active===i} aria-controls={'craft-service-'+i}
     onFocus={()=>setActive(i)} onClick={()=>setActive(i)}>
-    <span>Quivi<strong>{s[0].slice(5)}</strong></span><small>{s[1]}</small><NavArrowDown className="craft-service-chevron" aria-hidden="true" />
+    <span>Quivi<strong>{s[0].slice(5)}</strong></span><small>{s[1]}</small><ArrowIcon name="NavArrowDown" className="craft-service-chevron" />
    </button></h3>
    <div className="craft-service-details" id={'craft-service-'+i} hidden={active!==i}>
     <div className="craft-service-mascot" aria-hidden="true"><img src={'./'+s[7]} alt=""/></div>
     <div className="craft-service-copy">
      <h4>{s[2]}</h4><div className="craft-service-descriptions"><p>{s[3]}</p><p>{s[4]}</p></div>
      <div className="craft-service-meta"><span className="craft-service-availability">{s[5]}</span>
-     <Link to={s[6]}>Discover {s[0]} <span aria-hidden="true">&#8599;</span></Link></div>
+     <Link to={s[6]}>Discover {s[0]} <ArrowIcon name="ArrowUpRight" /></Link></div>
     </div>
    </div>
   </article>
@@ -111,8 +111,8 @@ function Support() {
 }
 function GuideCards() {
  return <section id="guide" className="craft-section"><Heading kicker="THE QUIVIE'S GUIDE" first="A little curious?" second="That's a good thing.">From planning your first build to understanding the finer details, here's everything you need to know before we begin.</Heading>
- <div className="craft-grid two">{guides.map((g,i)=><Link className="guide-card" key={g[0]} to={'/quivicraft/guide/'+g[0]}><img src="./journey-first.svg" alt=""/><div><h3>{g[1]}</h3><p>{g[2]}</p><strong>Explore ↗</strong></div></Link>)}</div>
- <Link className="pedia-banner" to="/quiviepedia/pc-sizes"><small>FROM THE QUIVIEPEDIA</small><h3>Not sure if you have room for a PC?<br/><em>Let's measure up.</em></h3><p>Big or small, there's a PC for almost every space.</p><strong>Explore PC sizes ↗</strong></Link></section>;
+ <div className="craft-grid two">{guides.map((g,i)=><Link className="guide-card" key={g[0]} to={'/quivicraft/guide/'+g[0]}><img src="./journey-first.svg" alt=""/><div><h3>{g[1]}</h3><p>{g[2]}</p><strong>Explore <ArrowIcon name="ArrowUpRight" /></strong></div></Link>)}</div>
+ <Link className="pedia-banner" to="/quiviepedia/pc-sizes"><small>FROM THE QUIVIEPEDIA</small><h3>Not sure if you have room for a PC?<br/><em>Let's measure up.</em></h3><p>Big or small, there's a PC for almost every space.</p><strong>Explore PC sizes <ArrowIcon name="ArrowUpRight" /></strong></Link></section>;
 }
 const closingPhotoCount = 5;
 function differentIndex(current, count) { return (current + 1 + Math.floor(Math.random() * (count - 1))) % count; }
@@ -135,7 +135,7 @@ export function Closing() {
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));observer.observe(ref.current);return ()=>observer.disconnect();},[]);
  useEffect(()=>{if(!visible||hover||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>setIndex(i=>differentIndex(i,messages.length)),8000);return ()=>clearInterval(timer);},[visible,hover]);
  return <section className="craft-closing" ref={ref} data-photo={photo} onPointerEnter={event=>{if(event.pointerType==='mouse')setPhoto(i=>differentIndex(i,closingPhotoCount));}} onPointerMove={event=>{if(event.pointerType!=='mouse')return; const box=event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--reveal-x',(event.clientX-box.left)+'px'); event.currentTarget.style.setProperty('--reveal-y',(event.clientY-box.top)+'px');}}><div className="closing-messages">{messages.map((m,i)=><div key={m[0]} className={index===i?'shown':''} aria-hidden={index!==i}><h2>{m[0]}<br/><em>{m[1]}</em></h2><p>{m[2]}</p></div>)}</div>
- <Link className="round-btn craft-contact" onPointerEnter={()=>setHover(true)} onPointerLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={()=>setHover(false)} to={enquiryLink(service)}>{isBuild && <span className="craft-wave" aria-hidden="true" />}<span>{label}</span><ArrowUpRight className="content-icon" aria-hidden="true" /></Link>
+ <Link className="round-btn craft-contact" onPointerEnter={()=>setHover(true)} onPointerLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={()=>setHover(false)} to={enquiryLink(service)}>{isBuild && <span className="craft-wave" aria-hidden="true" />}<span>{label}</span><ArrowIcon name="ArrowUpRight" /></Link>
  </section>;
 }
 export default function CraftLanding() {
@@ -149,8 +149,8 @@ export function GuidePage() {
  const selected=guides.find(g=>g[0]===slug)||guides[0];
  return <main className="craft-section guide-page"><Heading level="h1" kicker="THE QUIVIE'S GUIDE" first="A little curious?" second="That's a good thing."/>
  <nav className="craft-tabs">{guides.map(g=><Link key={g[0]} aria-current={g===selected?'page':undefined} to={'/quivicraft/guide/'+g[0]}>{g[1]}</Link>)}</nav>
- <article><h3>{selected[1]}</h3><p>{selected[2]}</p><ul>{selected[3].split('|').map(s=><li key={s}>{s}</li>)}</ul></article><Link to="/quiviepedia/pc-sizes">Quiviepedia · How big is a PC? ↗</Link></main>;
+ <article><h3>{selected[1]}</h3><p>{selected[2]}</p><ul>{selected[3].split('|').map(s=><li key={s}>{s}</li>)}</ul></article><Link to="/quiviepedia/pc-sizes">Quiviepedia · How big is a PC? <ArrowIcon name="ArrowUpRight" /></Link></main>;
 }
 export function WikiPage() {
- return <main className="craft-section guide-page"><Heading level="h1" kicker="THE QUIVIEPEDIA" first="How big is" second="a PC?"/><p>PC size depends on the chassis and motherboard form factor. Mini ITX systems save desk space, while larger ATX cases offer more room for cooling and upgrades.</p><h3>Measure before you build</h3><p>Check the case dimensions, GPU clearance, cooler height and power supply support. Leave space around vents for airflow and consider future upgrades.</p><Link to="/quivicraft/guide/building-journey">Visit The Quivie's Guide ↗</Link></main>;
+ return <main className="craft-section guide-page"><Heading level="h1" kicker="THE QUIVIEPEDIA" first="How big is" second="a PC?"/><p>PC size depends on the chassis and motherboard form factor. Mini ITX systems save desk space, while larger ATX cases offer more room for cooling and upgrades.</p><h3>Measure before you build</h3><p>Check the case dimensions, GPU clearance, cooler height and power supply support. Leave space around vents for airflow and consider future upgrades.</p><Link to="/quivicraft/guide/building-journey">Visit The Quivie's Guide <ArrowIcon name="ArrowUpRight" /></Link></main>;
 }

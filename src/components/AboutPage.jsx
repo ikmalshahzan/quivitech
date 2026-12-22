@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {Closing} from './CraftLanding';
+import ArrowIcon from './ArrowIcon';
 import useEditorialReveal from './useEditorialReveal';
 import './about.css';
 
@@ -26,7 +27,7 @@ export default function AboutPage() {
     <span className="about-kicker">ABOUT QUIVITECH</span>
     <h1>Built around<br/><em>people.</em></h1>
     <p>Custom PCs, considered craftsmanship and a community that stays with you beyond the build.</p>
-    <Link to="#services" className="about-hero-link text-link">Explore our ecosystem <span aria-hidden="true">↓</span></Link>
+    <Link to="#services" className="about-hero-link text-link">Explore our ecosystem <ArrowIcon name="ArrowDown" /></Link>
    </div>
   </section>
   <section className="about-section about-intro">
@@ -43,14 +44,14 @@ export default function AboutPage() {
      </button>)}
     </div>
     <article className="about-service-feature" data-service={active}>
-     <div className="about-feature-copy" aria-live="polite"><span className="about-kicker">{service.type}</span><h3>{service.name}</h3><p>{service.text}</p><Link className="text-link" to={service.link}>Discover {service.name} <span aria-hidden="true">↗</span></Link></div>
+     <div className="about-feature-copy" aria-live="polite"><span className="about-kicker">{service.type}</span><h3>{service.name}</h3><p>{service.text}</p><Link className="text-link" to={service.link}>Discover {service.name} <ArrowIcon name="ArrowUpRight" /></Link></div>
     </article>
    </div>
    <nav className="about-specialties" aria-label="QuiviCraft services">
     <span>Within QuiviCraft</span>
-    <Link to="/quivicraft/serve">QuiviServe · Support ↗</Link>
-    <Link to="/quivicraft/care">QuiviCare · Protection ↗</Link>
-    <Link to="/quivicraft/thread">QuiviThread · Custom cables ↗</Link>
+    <Link to="/quivicraft/serve">QuiviServe · Support <ArrowIcon name="ArrowUpRight" /></Link>
+    <Link to="/quivicraft/care">QuiviCare · Protection <ArrowIcon name="ArrowUpRight" /></Link>
+    <Link to="/quivicraft/thread">QuiviThread · Custom cables <ArrowIcon name="ArrowUpRight" /></Link>
    </nav>
   </section>
   <section className="about-section about-journey">
@@ -59,7 +60,7 @@ export default function AboutPage() {
   </section>
   <section className="about-section about-values">
    <div className="about-values-photo" aria-hidden="true"></div>
-   <div><span className="about-kicker">OUR STANDARD</span><h2>Harga Telus.<br/><em>Kualiti Premium.</em></h2><p>Clear pricing, considered component choices and attention to the details help you make confident decisions about your build.</p><Link className="text-link" to="/quivicraft/guide/investment">Understand your investment ↗</Link></div>
+   <div><span className="about-kicker">OUR STANDARD</span><h2>Harga Telus.<br/><em>Kualiti Premium.</em></h2><p>Clear pricing, considered component choices and attention to the details help you make confident decisions about your build.</p><Link className="text-link" to="/quivicraft/guide/investment">Understand your investment <ArrowIcon name="ArrowUpRight" /></Link></div>
   </section>
   <Closing />
  </main>;

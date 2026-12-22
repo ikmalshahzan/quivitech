@@ -350,3 +350,11 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
 @media (prefers-reduced-motion: reduce) {
   .guide-card:hover img { transform: none; }
 }
+
+/* Match inline symbols to their labels, including links outside the button classes. */
+:is(.guide-card strong, .pedia-banner strong, .guide-page > a, .about-specialties a,
+.craft-service-meta a) .content-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+}

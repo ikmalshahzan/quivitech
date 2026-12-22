@@ -2,7 +2,7 @@ import { SplitText } from 'gsap/SplitText';
 import Swiper from 'swiper';
 import { Navigation, Pagination, A11y } from 'swiper/modules';
 import 'swiper/css';
-import { Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, ArrowUpRight, ArrowDownRight, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, Sparks, Star, Heart, Flash, ArrowSeparate } from 'iconoir-react';
+import { Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, Play, Pause, Sparks, Star, Heart, Flash } from 'iconoir-react';
 import React,{useEffect,useRef} from 'react';
 import parse from 'html-react-parser';
 import {useLocation} from 'react-router-dom';
@@ -11,10 +11,11 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import pages from '../pages/content.json';
 import CustomerReviewRibbon from './CustomerReviewRibbon';
 import {Closing} from './CraftLanding';
+import ArrowIcon, {arrowPaths} from './ArrowIcon';
 import {bindEnquiryForm} from './enquiry';
 import {ContactChannels} from './ContactChannels';
 gsap.registerPlugin(ScrollTrigger, SplitText);
-const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, ArrowUpRight, ArrowDownRight, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, Sparks, Star, Heart, Flash, ArrowSeparate};
+const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, Play, Pause, Sparks, Star, Heart, Flash};
 
 const contentOptions = {
  replace: ({attribs}) => {
@@ -22,7 +23,9 @@ const contentOptions = {
   if (attribs && Object.hasOwn(attribs, 'data-customer-review-ribbon')) return <CustomerReviewRibbon />;
   if (attribs && Object.hasOwn(attribs, 'data-contact-channels')) return <ContactChannels />;
   const name = attribs?.['data-icon'];
-  if (!name || !Object.hasOwn(contentIcons, name)) return;
+  if (!name) return;
+  if (Object.hasOwn(arrowPaths, name)) return <ArrowIcon name={name} />;
+  if (!Object.hasOwn(contentIcons, name)) return;
   const Icon = contentIcons[name];
   return <Icon className="content-icon" aria-hidden="true" focusable="false" />;
  },
