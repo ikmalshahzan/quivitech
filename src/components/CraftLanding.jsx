@@ -3,6 +3,8 @@ import {Link, useLocation} from 'react-router-dom';
 import './craft.css';
 import useEditorialReveal from './useEditorialReveal';
 import DeskScene from './DeskScene';
+import {enquiryLink} from './enquiry';
+import {ArrowUpRight, NavArrowDown} from 'iconoir-react';
 
 const personalities = [
  ['Gamer','Just one more game.',"Whether you're chasing frames, climbing ranks or getting lost in another world, we'll craft a PC that keeps up with every adventure.",'#b71c38',['Controller','Headset','Keyboard','Mouse']],
@@ -94,7 +96,7 @@ function Support() {
    onPointerEnter={event=>{if(event.pointerType==='mouse')setActive(i);}}>
    <h3><button type="button" aria-expanded={active===i} aria-controls={'craft-service-'+i}
     onFocus={()=>setActive(i)} onClick={()=>setActive(i)}>
-    <span>Quivi<strong>{s[0].slice(5)}</strong></span><small>{s[1]}</small>
+    <span>Quivi<strong>{s[0].slice(5)}</strong></span><small>{s[1]}</small><NavArrowDown className="craft-service-chevron" aria-hidden="true" />
    </button></h3>
    <div className="craft-service-details" id={'craft-service-'+i} hidden={active!==i}>
     <div className="craft-service-mascot" aria-hidden="true"><img src={'./'+s[7]} alt=""/></div>
@@ -114,20 +116,32 @@ function GuideCards() {
 }
 const closingPhotoCount = 5;
 function differentIndex(current, count) { return (current + 1 + Math.floor(Math.random() * (count - 1))) % count; }
+const closingActions = {
+ '/quivicraft/details': ['Plan a build like this', 'custom-pc'],
+ '/quivicraft/serve': ['Ask about membership', 'maintenance-membership'],
+ '/quivicraft/care': ['Ask about warranty', 'component-warranty'],
+ '/quivicraft/thread': ['Ask about custom cables', 'custom-cables'],
+ '/quiviplus': ['Request a service quote', 'pc-service'],
+ '/quivimerch': ['Enquire about merch', 'merch'],
+};
+
 export function Closing() {
+ const {pathname} = useLocation();
+ const [label, service] = closingActions[pathname] || ['Plan my build', 'custom-pc'];
+ const isBuild = service === 'custom-pc';
  const ref=useRef(null);
  const [photo,setPhoto]=useState(0);
  const [index,setIndex]=useState(0),[hover,setHover]=useState(false),[visible,setVisible]=useState(false);
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));observer.observe(ref.current);return ()=>observer.disconnect();},[]);
  useEffect(()=>{if(!visible||hover||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>setIndex(i=>differentIndex(i,messages.length)),8000);return ()=>clearInterval(timer);},[visible,hover]);
  return <section className="craft-closing" ref={ref} data-photo={photo} onPointerEnter={event=>{if(event.pointerType==='mouse')setPhoto(i=>differentIndex(i,closingPhotoCount));}} onPointerMove={event=>{if(event.pointerType!=='mouse')return; const box=event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--reveal-x',(event.clientX-box.left)+'px'); event.currentTarget.style.setProperty('--reveal-y',(event.clientY-box.top)+'px');}}><div className="closing-messages">{messages.map((m,i)=><div key={m[0]} className={index===i?'shown':''} aria-hidden={index!==i}><h2>{m[0]}<br/><em>{m[1]}</em></h2><p>{m[2]}</p></div>)}</div>
- <a className="round-btn craft-contact" onPointerEnter={()=>setHover(true)} onPointerLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={()=>setHover(false)} href={'https://wa.me/?text='+encodeURIComponent("Hi Quivitech! I'd love to discuss my dream PC.")}><span className="craft-wave" aria-hidden="true"></span>Let's Get Building <span aria-hidden="true">↗</span></a>
+ <Link className="round-btn craft-contact" onPointerEnter={()=>setHover(true)} onPointerLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={()=>setHover(false)} to={enquiryLink(service)}>{isBuild && <span className="craft-wave" aria-hidden="true" />}<span>{label}</span><ArrowUpRight className="content-icon" aria-hidden="true" /></Link>
  </section>;
 }
 export default function CraftLanding() {
  const pageRef=useEditorialReveal();
  return <main ref={pageRef} className="craft-landing"><section className="craft-hero"><video autoPlay muted loop playsInline preload="metadata" poster="./frostbyte-home-banner.jpg" src="./frostbyte-hero-crop.mp4" aria-hidden="true"/><div><small>QUIVICRAFT</small><h1>Your Vision.<br/><em>Our Craft.</em></h1><p>Every detail, every component, every little touch. Crafted around you.</p></div></section>
- <nav className="craft-jump-nav" aria-label="On this page"><a href="#personalities">Your style</a><a href="#craftsmanship">Craftsmanship</a><a href="#extras">Experience</a><a href="#support">Support</a><a href="#guide">Guide</a></nav><Personality/><Craftsmanship/><Extras/><Support/><GuideCards/><Closing/></main>;
+ <nav className="craft-jump-nav" aria-label="On this page"><Link to="#personalities">Your style</Link><Link to="#craftsmanship">Craftsmanship</Link><Link to="#extras">Experience</Link><Link to="#support">Support</Link><Link to="#guide">Guide</Link></nav><Personality/><Craftsmanship/><Extras/><Support/><GuideCards/><Closing/></main>;
 }
 export function GuidePage() {
  const {pathname}=useLocation();

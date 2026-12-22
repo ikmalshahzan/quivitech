@@ -11,6 +11,8 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import pages from '../pages/content.json';
 import CustomerReviewRibbon from './CustomerReviewRibbon';
 import {Closing} from './CraftLanding';
+import {bindEnquiryForm} from './enquiry';
+import {ContactChannels} from './ContactChannels';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, ArrowUpRight, ArrowDownRight, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, Sparks, Star, Heart, Flash, ArrowSeparate};
 
@@ -18,6 +20,7 @@ const contentOptions = {
  replace: ({attribs}) => {
   if (attribs?.class?.split(' ').includes('site-cta-section')) return <Closing />;
   if (attribs && Object.hasOwn(attribs, 'data-customer-review-ribbon')) return <CustomerReviewRibbon />;
+  if (attribs && Object.hasOwn(attribs, 'data-contact-channels')) return <ContactChannels />;
   const name = attribs?.['data-icon'];
   if (!name || !Object.hasOwn(contentIcons, name)) return;
   const Icon = contentIcons[name];
@@ -36,20 +39,23 @@ export default function ContentPage(){
   const node=root.current;
   const controller=new AbortController(),signal=controller.signal;
   node.querySelectorAll('.faq-trigger').forEach(btn=>btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true')),{signal}));
-  node.querySelectorAll('.slider input').forEach(input=>input.addEventListener('input',e=>e.target.closest('.slider').style.setProperty('--split',e.target.value+'%'),{signal}));
-  node.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.form-error');if(status)status.textContent='Your enquiry could not be sent. Please try again later.'},{signal}));
-  const enquiryService = node.querySelector('#quote-request select[name="service"]');
-  if (enquiryService) {
-   const budget = node.querySelector('.contact-budget');
-   const syncBudget = () => {
-    const isBuild = enquiryService.value === 'custom-pc';
-    budget.hidden = !isBuild;
-    budget.querySelector('input').disabled = !isBuild;
+  const comparison = node.querySelector('.slider input[type="range"]');
+  if (comparison) {
+   const slider = comparison.closest('.slider');
+   const choices = Array.from(node.querySelectorAll('[data-comparison-value]'));
+   const syncComparison = () => {
+    slider.style.setProperty('--split', comparison.value + '%');
+    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.comparisonValue === comparison.value)));
    };
-   if (new URLSearchParams(search).get('service') === 'custom-pc') enquiryService.value = 'custom-pc';
-   syncBudget();
-   enquiryService.addEventListener('change', syncBudget, {signal});
+   comparison.addEventListener('input', syncComparison, {signal});
+   choices.forEach(choice => choice.addEventListener('click', () => {
+    comparison.value = choice.dataset.comparisonValue;
+    syncComparison();
+   }, {signal}));
+   syncComparison();
   }
+  const enquiry = node.querySelector('[data-enquiry-form]');
+  if (enquiry) bindEnquiryForm(enquiry, search, signal);
 
   const serviceRows = Array.from(node.querySelectorAll('.eco-service-row'));
   const selectService = index => {

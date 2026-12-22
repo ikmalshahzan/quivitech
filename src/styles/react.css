@@ -1392,7 +1392,7 @@ h1, h2, h3, h4, h5, h6 {
 #page-content { scroll-margin-top: 88px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-scroll-arrow > span { animation: hero-arrow-drift 1.8s ease-in-out infinite; }
+  .hero-scroll-arrow > span { animation: hero-arrow-drift 1.15s ease-in-out 1; }
 }
 
 @keyframes hero-arrow-drift {

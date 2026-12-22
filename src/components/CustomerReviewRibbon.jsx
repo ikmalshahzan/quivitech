@@ -1,4 +1,5 @@
 import React, {useId, useState} from 'react';
+import {Pause, Play, Xmark} from 'iconoir-react';
 import reviews from '../pages/customer-reviews.json';
 
 const kiwiAssets = [
@@ -8,10 +9,11 @@ const kiwiAssets = [
 
 export default function CustomerReviewRibbon() {
  const panelId = useId();
+ const [paused, setPaused] = useState(false);
  const [hovered, setHovered] = useState(null);
  const [selected, setSelected] = useState(null);
  const [lastIndex, setLastIndex] = useState(null);
- const activeIndex = hovered ?? selected;
+ const activeIndex = selected ?? hovered;
  const review = reviews[activeIndex ?? lastIndex];
  const isOpen = activeIndex !== null;
 
@@ -38,7 +40,7 @@ export default function CustomerReviewRibbon() {
    }}
    onPointerLeave={() => setHovered(null)}
    onClick={() => {
-    if (hovered === index) return;
+    setHovered(null);
     setLastIndex(index);
     setSelected(current => current === index ? null : index);
    }}
@@ -64,17 +66,32 @@ export default function CustomerReviewRibbon() {
   <section
    aria-label="Customer reviews"
    className="customer-review-ribbon"
-   data-paused={isOpen}
+   data-paused={paused || isOpen}
    onKeyDown={event => {
-    if (event.key === 'Escape') close();
+    if (event.key === 'Escape' && isOpen) {
+     event.preventDefault();
+     close();
+     if (event.target.closest('.review-ribbon-panel')) {
+      event.currentTarget.querySelector(".review-ribbon-excerpt[aria-expanded=true]:not([tabindex='-1'])")?.focus();
+     }
+    }
    }}
    onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) close();
    }}
   >
-   <div id={panelId} className="review-ribbon-panel" data-open={isOpen} aria-hidden={!isOpen}>
+   <button type="button" className="review-ribbon-toggle" onClick={() => setPaused(value => !value)}>
+    {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+    {paused ? 'Resume reviews' : 'Pause reviews'}
+   </button>
+   <div id={panelId} className="review-ribbon-panel" data-open={isOpen} data-interactive={selected !== null} aria-hidden={!isOpen} inert={selected === null ? "" : undefined}>
     {review && (
      <article className="review-ribbon-testimonial" data-photo={Boolean(review.photo)}>
+      {selected !== null && <button type="button" className="review-ribbon-close" aria-label="Close review" onClick={event => {
+       const ribbon = event.currentTarget.closest(".customer-review-ribbon");
+       close();
+       ribbon.querySelector(".review-ribbon-excerpt[aria-expanded=true]:not([tabindex='-1'])")?.focus();
+      }}><Xmark aria-hidden="true" /></button>}
       {review.photo && <img src={review.photo} alt={review.photoAlt || 'Completed customer PC'} />}
       <div className="review-ribbon-copy">
        {review.sample && <p className="review-sample-label">Sample review · Fictional example</p>}

@@ -142,3 +142,211 @@
 .craft-flip-actions .craft-flip-link-label::after {
   inset: auto 0 1px;
 }
+
+/* Shared control states across the editorial and service pages. */
+:root {
+  --action-duration: 180ms;
+}
+
+.round-btn,
+.merch-filters button,
+.review-controls button,
+.craft-tabs :is(button, a),
+.comparison-actions button,
+.frostbyte-showcase-controls button,
+.review-ribbon-toggle,
+.review-ribbon-close {
+  transition: background-color var(--action-duration) ease,
+    border-color var(--action-duration) ease, color var(--action-duration) ease;
+}
+
+:is(.round-btn, .merch-filters button, .review-controls button, .craft-tabs button,
+.comparison-actions button, .frostbyte-showcase-controls button, .review-ribbon-toggle,
+.review-ribbon-close):active:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #0003;
+}
+
+.round-btn:disabled {
+  opacity: .55;
+  cursor: default;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+:is(.craft-tabs button, .craft-tabs a, .craft-service-row button, .craft-jump-nav a,
+.about-service-list button, .guide-card, .pedia-banner, .eco-service-row button,
+.eco-row-link, .footer-social a, .comparison-actions button,
+.review-ribbon-toggle, .review-ribbon-close, .review-ribbon-excerpt):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+:is(.review-ribbon-excerpt, .frostbyte-showcase-controls button):focus-visible {
+  outline-color: white;
+}
+
+.craft-tabs :is(button, a),
+.comparison-actions button,
+.review-ribbon-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--action-gap);
+  min-height: var(--control-height);
+  font: var(--action-weight) var(--action-text)/1.25 "DM Sans", sans-serif;
+}
+
+.craft-tabs :is(button, a):not([aria-pressed="true"]):not([aria-current="page"]):hover,
+.comparison-actions button:not([aria-pressed="true"]):hover,
+.review-ribbon-toggle:hover,
+.review-ribbon-close:hover {
+  background: var(--action-soft);
+  border-color: var(--accent);
+}
+
+.craft-jump-nav {
+  position: sticky;
+  top: 74px;
+  z-index: 8;
+  background: white;
+}
+
+body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
+.craft-jump-nav a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.craft-landing .craft-section[id] { scroll-margin-top: 158px; }
+
+.craft-service-row h3 button { position: relative; padding-inline-end: 44px; }
+.craft-service-chevron {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  transition: transform var(--action-duration) ease;
+}
+.craft-service-row button[aria-expanded="true"] .craft-service-chevron { transform: rotate(180deg); }
+
+.about-service-list button {
+  border-bottom: 1px solid #d7d0ca;
+  transition: background-color var(--action-duration) ease, border-color var(--action-duration) ease;
+}
+.about-service-list button:hover { background: #ede7e2; }
+.about-service-list button[aria-pressed="true"] {
+  background: #eae2dc;
+  border-bottom: 1px solid var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.about-selection { color: var(--accent); font-weight: 700; }
+
+:is(.text-link, .eco-copy b, .merch-image-action)::after {
+  transition-duration: var(--action-duration);
+}
+:is(.text-link:focus-visible, .eco-card:focus-visible .eco-copy b,
+.merch-item-link:focus-visible .merch-image-action)::after { transform: scaleX(1); }
+.eco-row-link:is(:hover, :focus-visible),
+:is(.guide-card, .pedia-banner):is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.eco-card:hover .eco-copy b, .merch-item-link:hover .merch-image-action)::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .merch-item-action { display: block; margin-top: 10px; font-weight: 700; }
+  .merch-image-action { display: inline-flex; align-items: center; gap: var(--action-gap); color: white; }
+}
+
+.utility-jump { min-height: var(--control-height); margin-top: 16px; }
+#warranty { scroll-margin-top: 92px; }
+
+.comparison-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.comparison-actions button,
+.review-ribbon-toggle,
+.review-ribbon-close {
+  padding: 8px 16px;
+  border: 1px solid var(--action-border);
+  border-radius: var(--action-radius);
+  background: var(--white);
+  color: var(--ink);
+}
+.comparison-actions button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.slider:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.frostbyte-showcase-controls button,
+.review-controls button,
+.review-ribbon-close {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+:is(.frostbyte-showcase-controls, .review-controls) .content-icon { width: 18px; height: 18px; }
+
+.enquiry-status { margin: 0; color: var(--muted); }
+.enquiry-status:empty { display: none; }
+.enquiry-status[data-state="error"] { color: #a22525; }
+.enquiry-status[data-state="success"] { color: #226648; }
+.footer-social a {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: 50%;
+}
+.footer-art .footer-social a:focus-visible { outline-color: white; }
+
+.review-ribbon-toggle { position: relative; z-index: 2; margin: 8px clamp(16px, 4vw, 60px); }
+.review-ribbon-toggle svg, .review-ribbon-close svg { width: 18px; height: 18px; }
+.review-ribbon-close {
+  position: absolute;
+  z-index: 1;
+  inset: 10px 10px auto auto;
+  display: grid;
+  place-content: center;
+  padding: 0;
+}
+.review-ribbon-panel[data-interactive="true"] { pointer-events: auto; }
+.review-ribbon-panel[data-interactive="true"] .review-ribbon-copy { padding-top: 52px; }
+.customer-review-ribbon[data-paused="true"] .review-emotions-track,
+.customer-review-ribbon:has(.review-ribbon-excerpt:focus-visible) .review-emotions-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 800px) {
+  .header.header-menu-open .nav-links.open { background: #fffaf7; backdrop-filter: none; }
+  .contact-form-grid .form > .round-btn { width: 100%; }
+  .craft-jump-nav { padding-block: 0; }
+}
+
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .review-ribbon-toggle { display: none; }
+  .review-ribbon-viewport { overflow-x: auto; }
+  .review-ribbon-track, .review-emotions-track { animation: none; }
+  .review-ribbon-group[aria-hidden="true"] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.round-btn, .merch-filters button, .review-controls button, .craft-tabs button,
+  .craft-tabs a, .comparison-actions button, .frostbyte-showcase-controls button,
+  .review-ribbon-toggle, .review-ribbon-close, .about-service-list button,
+  .craft-service-chevron),
+  :is(.text-link, .eco-copy b, .merch-image-action)::after { transition: none; }
+}
+
+.about-page .text-link { text-decoration: none; }
+.about-service-feature .text-link:focus-visible { outline-color: white; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .personality-copy { animation: choice-fade-in 200ms ease both; }
+  @keyframes choice-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card:hover img { transform: none; }
+}

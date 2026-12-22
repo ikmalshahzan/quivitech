@@ -23,3 +23,13 @@ This is a React 18 + Vite + React Router + GSAP conversion of the QuiviTech edit
 - External image URLs are temporary examples, not client-owned assets.
 - Contact form, WhatsApp, social links, membership details, map and policies need production data.
 - The ZIP is source code. The in-chat visual preview is a lightweight design preview, not the Vite development server.
+
+## Contact configuration
+
+Set these optional Vite variables in the target environment before building. Only public contact information belongs in Vite variables.
+
+- `VITE_ENQUIRY_ENDPOINT` accepts an HTTPS endpoint that receives a JSON POST with `name`, `email`, `service`, `message`, and optional `budget`. The endpoint must allow the site's origin and return a successful HTTP status only after accepting the enquiry. Keep delivery credentials on the server.
+- `VITE_WHATSAPP_NUMBER` uses the official number with its country code.
+- `VITE_FACEBOOK_URL`, `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL`, and `VITE_YOUTUBE_URL` take the official HTTPS profile links.
+
+Without a configured endpoint, the site shows that online enquiries are unavailable. Only configured contact and social channels are displayed.

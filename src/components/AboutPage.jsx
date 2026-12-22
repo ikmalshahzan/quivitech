@@ -26,7 +26,7 @@ export default function AboutPage() {
     <span className="about-kicker">ABOUT QUIVITECH</span>
     <h1>Built around<br/><em>people.</em></h1>
     <p>Custom PCs, considered craftsmanship and a community that stays with you beyond the build.</p>
-    <a href="#services" className="about-hero-link">Explore our ecosystem <span aria-hidden="true">↓</span></a>
+    <Link to="#services" className="about-hero-link text-link">Explore our ecosystem <span aria-hidden="true">↓</span></Link>
    </div>
   </section>
   <section className="about-section about-intro">
@@ -38,12 +38,12 @@ export default function AboutPage() {
    <div className="about-section-head"><span className="about-kicker">OUR ECOSYSTEM</span><h2>Find your <em>service.</em></h2><p>Explore what each part of Quivitech brings to your setup.</p></div>
    <div className="about-service-layout">
     <div className="about-service-list" aria-label="Explore services">
-     {services.map((item,i)=><button key={item.name} type="button" aria-pressed={active===i} onClick={()=>setActive(i)} onPointerEnter={e=>{if(e.pointerType==='mouse')setActive(i);}} style={{'--service-accent':item.color}}>
-      <span className="about-service-number">0{i+1}</span><span><strong>{item.name}</strong><small>{item.type}</small></span><span aria-hidden="true">↗</span>
+     {services.map((item,i)=><button key={item.name} type="button" aria-pressed={active===i} onClick={()=>setActive(i)} style={{'--service-accent':item.color}}>
+      <span className="about-service-number">0{i+1}</span><span><strong>{item.name}</strong><small>{item.type}</small></span><span className="about-selection" aria-hidden="true">{active===i ? "✓" : ""}</span>
      </button>)}
     </div>
     <article className="about-service-feature" data-service={active}>
-     <div className="about-feature-copy" aria-live="polite"><span className="about-kicker">{service.type}</span><h3>{service.name}</h3><p>{service.text}</p><Link to={service.link}>Discover {service.name} <span aria-hidden="true">↗</span></Link></div>
+     <div className="about-feature-copy" aria-live="polite"><span className="about-kicker">{service.type}</span><h3>{service.name}</h3><p>{service.text}</p><Link className="text-link" to={service.link}>Discover {service.name} <span aria-hidden="true">↗</span></Link></div>
     </article>
    </div>
    <nav className="about-specialties" aria-label="QuiviCraft services">
@@ -59,7 +59,7 @@ export default function AboutPage() {
   </section>
   <section className="about-section about-values">
    <div className="about-values-photo" aria-hidden="true"></div>
-   <div><span className="about-kicker">OUR STANDARD</span><h2>Harga Telus.<br/><em>Kualiti Premium.</em></h2><p>Clear pricing, considered component choices and attention to the details help you make confident decisions about your build.</p><Link to="/quivicraft/guide/investment">Understand your investment ↗</Link></div>
+   <div><span className="about-kicker">OUR STANDARD</span><h2>Harga Telus.<br/><em>Kualiti Premium.</em></h2><p>Clear pricing, considered component choices and attention to the details help you make confident decisions about your build.</p><Link className="text-link" to="/quivicraft/guide/investment">Understand your investment ↗</Link></div>
   </section>
   <Closing />
  </main>;

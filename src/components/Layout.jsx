@@ -1,4 +1,5 @@
-import { Facebook, Instagram, Linkedin, Youtube } from 'iconoir-react';
+import {SocialLinks} from './ContactChannels';
+import {socialLinks} from './enquiry';
 import quiviLogo from '../quivitech-logo.png';
 import React,{useState} from 'react';
 import {Link,Outlet,useLocation} from 'react-router-dom';
@@ -74,6 +75,13 @@ export default function Layout(){
    '#experience': 'experience',
    '#quote-request': 'quote-request',
    '#page-content': 'page-content',
+   '#warranty': 'warranty',
+   '#services': 'services',
+   '#personalities': 'personalities',
+   '#craftsmanship': 'craftsmanship',
+   '#extras': 'extras',
+   '#support': 'support',
+   '#guide': 'guide',
    '#merch-collection': 'merch-collection',
   };
   const id = sections[location.hash];
@@ -87,7 +95,8 @@ export default function Layout(){
    if (!section) return;
    const target = section.parentElement.matches('.pin-spacer') ? section.parentElement : section;
    const offset = document.querySelector('.header').offsetHeight;
-   const top = window.scrollY + target.getBoundingClientRect().top - offset;
+   const jumpNav = section.closest('.craft-landing')?.querySelector('.craft-jump-nav');
+   const top = window.scrollY + target.getBoundingClientRect().top - offset - (jumpNav?.offsetHeight ?? 0);
    const smooth = id !== 'quote-request' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    window.scrollTo({top, behavior: smooth ? 'smooth' : 'instant'});
   });
@@ -147,15 +156,7 @@ export default function Layout(){
      <Link to="/contact">Contact Us</Link>
      <Link to="/policies">Policies</Link>
     </div>
-    <div>
-     <h2>Follow Us On</h2>
-     <div className="footer-social">
-      <Facebook role="img" aria-label="Facebook" />
-      <Instagram role="img" aria-label="Instagram" />
-      <Linkedin role="img" aria-label="LinkedIn" />
-      <Youtube role="img" aria-label="YouTube" />
-     </div>
-    </div>
+    {socialLinks.length > 0 && <div><h2>Follow Us On</h2><SocialLinks /></div>}
    </nav>
    <p ref={footerWordmark} className="footer-wordmark" aria-label="Beyond Kiwi">{["Beyond", "Kiwi"].map((word, index) => <React.Fragment key={word}>{index > 0 && " "}<span className="footer-word" aria-hidden="true">{Array.from(word).map((letter, i) => <span key={i}>{letter}</span>)}</span></React.Fragment>)}</p>
   </div>
