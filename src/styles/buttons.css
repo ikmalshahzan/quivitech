@@ -324,7 +324,7 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
   .craft-jump-nav { padding-block: 0; }
 }
 
-@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .review-ribbon-toggle { display: none; }
   .review-ribbon-viewport { overflow-x: auto; }
   .review-ribbon-track, .review-emotions-track { animation: none; }
