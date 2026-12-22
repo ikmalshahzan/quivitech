@@ -1,5 +1,5 @@
 import React, {useId, useState} from 'react';
-import {Pause, Play, Xmark} from 'iconoir-react';
+import {Xmark} from 'iconoir-react';
 import reviews from '../pages/customer-reviews.json';
 
 const kiwiAssets = [
@@ -9,7 +9,6 @@ const kiwiAssets = [
 
 export default function CustomerReviewRibbon() {
  const panelId = useId();
- const [paused, setPaused] = useState(false);
  const [hovered, setHovered] = useState(null);
  const [selected, setSelected] = useState(null);
  const [lastIndex, setLastIndex] = useState(null);
@@ -66,7 +65,7 @@ export default function CustomerReviewRibbon() {
   <section
    aria-label="Customer reviews"
    className="customer-review-ribbon"
-   data-paused={paused || isOpen}
+   data-paused={isOpen}
    onKeyDown={event => {
     if (event.key === 'Escape' && isOpen) {
      event.preventDefault();
@@ -80,10 +79,6 @@ export default function CustomerReviewRibbon() {
     if (!event.currentTarget.contains(event.relatedTarget)) close();
    }}
   >
-   <button type="button" className="review-ribbon-toggle" onClick={() => setPaused(value => !value)}>
-    {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-    {paused ? 'Resume reviews' : 'Pause reviews'}
-   </button>
    <div id={panelId} className="review-ribbon-panel" data-open={isOpen} data-interactive={selected !== null} aria-hidden={!isOpen} inert={selected === null ? "" : undefined}>
     {review && (
      <article className="review-ribbon-testimonial" data-photo={Boolean(review.photo)}>

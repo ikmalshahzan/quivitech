@@ -154,14 +154,13 @@
 .craft-tabs :is(button, a),
 .comparison-actions button,
 .frostbyte-showcase-controls button,
-.review-ribbon-toggle,
 .review-ribbon-close {
   transition: background-color var(--action-duration) ease,
     border-color var(--action-duration) ease, color var(--action-duration) ease;
 }
 
 :is(.round-btn, .merch-filters button, .review-controls button, .craft-tabs button,
-.comparison-actions button, .frostbyte-showcase-controls button, .review-ribbon-toggle,
+.comparison-actions button, .frostbyte-showcase-controls button,
 .review-ribbon-close):active:not(:disabled) {
   box-shadow: inset 0 0 0 2px #0003;
 }
@@ -176,7 +175,7 @@
 :is(.craft-tabs button, .craft-tabs a, .craft-service-row button, .craft-jump-nav a,
 .about-service-list button, .guide-card, .pedia-banner, .eco-service-row button,
 .eco-row-link, .footer-social a, .comparison-actions button,
-.review-ribbon-toggle, .review-ribbon-close, .review-ribbon-excerpt):focus-visible {
+.review-ribbon-close, .review-ribbon-excerpt):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -186,8 +185,7 @@
 }
 
 .craft-tabs :is(button, a),
-.comparison-actions button,
-.review-ribbon-toggle {
+.comparison-actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -198,7 +196,6 @@
 
 .craft-tabs :is(button, a):not([aria-pressed="true"]):not([aria-current="page"]):hover,
 .comparison-actions button:not([aria-pressed="true"]):hover,
-.review-ribbon-toggle:hover,
 .review-ribbon-close:hover {
   background: var(--action-soft);
   border-color: var(--accent);
@@ -265,7 +262,6 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
 
 .comparison-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .comparison-actions button,
-.review-ribbon-toggle,
 .review-ribbon-close {
   padding: 8px 16px;
   border: 1px solid var(--action-border);
@@ -301,8 +297,7 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
 }
 .footer-art .footer-social a:focus-visible { outline-color: white; }
 
-.review-ribbon-toggle { position: relative; z-index: 2; margin: 8px clamp(16px, 4vw, 60px); }
-.review-ribbon-toggle svg, .review-ribbon-close svg { width: 18px; height: 18px; }
+.review-ribbon-close svg { width: 18px; height: 18px; }
 .review-ribbon-close {
   position: absolute;
   z-index: 1;
@@ -325,7 +320,6 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .review-ribbon-toggle { display: none; }
   .review-ribbon-viewport { overflow-x: auto; }
   .review-ribbon-track, .review-emotions-track { animation: none; }
   .review-ribbon-group[aria-hidden="true"] { display: none; }
@@ -334,7 +328,7 @@ body:has(.header-collapsed:not(.header-revealed)) .craft-jump-nav { top: 48px; }
 @media (prefers-reduced-motion: reduce) {
   :is(.round-btn, .merch-filters button, .review-controls button, .craft-tabs button,
   .craft-tabs a, .comparison-actions button, .frostbyte-showcase-controls button,
-  .review-ribbon-toggle, .review-ribbon-close, .about-service-list button,
+  .review-ribbon-close, .about-service-list button,
   .craft-service-chevron),
   :is(.text-link, .eco-copy b, .merch-image-action)::after { transition: none; }
 }
