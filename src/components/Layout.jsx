@@ -95,7 +95,7 @@ export default function Layout(){
  }, [location.key, location.hash]);
 
  return <><a href="#main" className="skip">Skip to content</a><header
-  className={`header${location.pathname === '/' && headerAtTop ? ' header-over-hero' : ''}${headerHidden ? ' header-collapsed' : ''}${headerRevealed || menu ? ' header-revealed' : ''}${menu ? ' header-menu-open' : ''}`}
+  className={`header${['/','/about','/quivicraft'].includes(location.pathname) && headerAtTop ? ' header-over-hero' : ''}${location.pathname === '/about' && headerAtTop && !menu ? ' header-on-dark' : ''}${headerHidden ? ' header-collapsed' : ''}${headerRevealed || menu ? ' header-revealed' : ''}${menu ? ' header-menu-open' : ''}`}
   onPointerLeave={() => setHeaderHovered(false)}
   onKeyDown={event => {
    if (event.key !== 'Escape') return;
@@ -132,16 +132,17 @@ export default function Layout(){
    <nav className="footer-links" aria-label="Footer navigation">
     <div>
      <h2>Quick Link</h2>
-     <Link to="/quivicraft">Overview</Link>
-     <Link to="/quivicraft/details">QuiviCraft</Link>
-     <Link to="/quivicraft/serve">QuiviServe</Link>
-     <Link to="/quivicraft/care">QuiviCare</Link>
-     <Link to="/quivicraft/thread">QuiviThread</Link>
-     <Link to="/quiviplus">QuiviPlus</Link>
-     <Link to="/quivimerch">QuiviMerch</Link>
+     <Link className="footer-service" to="/quivicraft">Quivi<strong style={{ color: '#CD9558' }}>Craft</strong></Link>
+     <Link className="footer-service" to="/quivicraft/serve">Quivi<strong style={{ color: '#A7D7FF' }}>Serve</strong></Link>
+     <Link className="footer-service" to="/quivicraft/care">Quivi<strong style={{ color: '#5AC7B7' }}>Care</strong></Link>
+     <Link className="footer-service" to="/quivicraft/thread">Quivi<strong style={{ color: '#CFA7FF' }}>Thread</strong></Link>
+     <Link className="footer-service" to="/quiviplus">Quivi<strong style={{ color: '#D9D9D9' }}>Plus</strong></Link>
+     <Link className="footer-service" to="/quivimerch">Quivi<strong style={{ color: '#F185AF' }}>Merch</strong></Link>
     </div>
     <div>
      <h2>Discover</h2>
+     <Link to="/quivicraft/guide">The Quivie's Guide</Link>
+     <Link to="/quiviepedia">The Quiviepedia</Link>
      <Link to="/about">About Us</Link>
      <Link to="/contact">Contact Us</Link>
      <Link to="/policies">Policies</Link>
@@ -156,7 +157,7 @@ export default function Layout(){
      </div>
     </div>
    </nav>
-   <p ref={footerWordmark} className="footer-wordmark">Beyond Kiwi</p>
+   <p ref={footerWordmark} className="footer-wordmark" aria-label="Beyond Kiwi">{["Beyond", "Kiwi"].map((word, index) => <React.Fragment key={word}>{index > 0 && " "}<span className="footer-word" aria-hidden="true">{Array.from(word).map((letter, i) => <span key={i}>{letter}</span>)}</span></React.Fragment>)}</p>
   </div>
   <div className="footer-copyright">© {new Date().getFullYear()} QuiviTech. All rights reserved.</div>
  </footer></>;

@@ -10,11 +10,13 @@ import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import pages from '../pages/content.json';
 import CustomerReviewRibbon from './CustomerReviewRibbon';
+import {Closing} from './CraftLanding';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, Expand, Wind, ArrowUpRight, ArrowDownRight, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, Sparks, Star, Heart, Flash, ArrowSeparate};
 
 const contentOptions = {
  replace: ({attribs}) => {
+  if (attribs?.class?.split(' ').includes('site-cta-section')) return <Closing />;
   if (attribs && Object.hasOwn(attribs, 'data-customer-review-ribbon')) return <CustomerReviewRibbon />;
   const name = attribs?.['data-icon'];
   if (!name || !Object.hasOwn(contentIcons, name)) return;
@@ -49,6 +51,23 @@ export default function ContentPage(){
    enquiryService.addEventListener('change', syncBudget, {signal});
   }
 
+  const serviceRows = Array.from(node.querySelectorAll('.eco-service-row'));
+  const selectService = index => {
+   serviceRows.forEach((row, position) => {
+    const active = position === index;
+    row.classList.toggle('active', active);
+    row.querySelector('button').setAttribute('aria-expanded', String(active));
+    row.querySelector('.details').inert = !active;
+   });
+  };
+  serviceRows.forEach((row, index) => {
+   const button = row.querySelector('button');
+   button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') selectService(index);
+   }, {signal});
+   button.addEventListener('focus', () => selectService(index), {signal});
+   button.addEventListener('click', () => selectService(index), {signal});
+  });
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reviewTrack = node.querySelector('.review-slider .review-grid');
   if (reviewTrack) {
@@ -320,86 +339,6 @@ export default function ContentPage(){
     });
    }
 
-   const ecosystem = node.querySelector('.home-ecosystem');
-   if (ecosystem) {
-    motion ??= gsap.matchMedia();
-    motion.add('(min-width: 801px) and (min-height: 560px)', () => {
-     const viewport = ecosystem.querySelector('.eco-viewport');
-     const track = viewport.querySelector('.eco-grid');
-     const header = document.querySelector('.header');
-     ecosystem.classList.add('ecosystem-pinned');
-     const cards = Array.from(track.querySelectorAll('.eco-card'));
-     const lastCard = cards.at(-1);
-     const heading = ecosystem.querySelector('.editorial-heading');
-     const title = heading.querySelector('h2');
-     const headingDetails = heading.querySelectorAll('.kicker, p');
-     const travel = () => {
-      const cardEnd = lastCard.getBoundingClientRect().right - track.getBoundingClientRect().left;
-      const gutter = parseFloat(getComputedStyle(track).paddingInlineEnd);
-      return Math.max(0, cardEnd + gutter - viewport.clientWidth);
-     };
-     const entranceDuration = 0.38;
-     const animation = gsap.timeline({
-      scrollTrigger: {
-       trigger: ecosystem,
-       start: () => `top ${header.offsetHeight}px`,
-       end: () => `+=${Math.max(travel(), window.innerHeight) * (1 + entranceDuration)}`,
-       pin: true,
-       scrub: true,
-       invalidateOnRefresh: true,
-       refreshPriority: 1.5,
-      },
-     });
-     animation.from(title, {
-      x: () => {
-       const bounds = title.getBoundingClientRect();
-       const section = ecosystem.getBoundingClientRect();
-       return section.left + (section.width - title.offsetWidth) / 2 - (bounds.left - gsap.getProperty(title, 'x'));
-      },
-      y: () => {
-       const bounds = title.getBoundingClientRect();
-       const section = ecosystem.getBoundingClientRect();
-       return section.top + (section.height - title.offsetHeight) / 2 - (bounds.top - gsap.getProperty(title, 'y'));
-      },
-      duration: 0.22,
-      ease: 'power2.inOut',
-     }, 0);
-     animation.from(headingDetails, {opacity: 0, y: 12, duration: 0.1}, 0.22);
-     animation.from(viewport, {opacity: 0, duration: 0.14}, 0.24);
-     animation.to(track, {x: () => -travel(), duration: 1, ease: 'none'}, entranceDuration);
-
-     const showFocusedCard = ({target}) => {
-      const card = target.closest('.eco-card');
-      if (!card) return;
-      const bounds = card.getBoundingClientRect();
-      const frame = viewport.getBoundingClientRect();
-      if (animation.time() >= entranceDuration && bounds.left >= frame.left - 1 && bounds.right <= frame.right + 1) return;
-      const trigger = animation.scrollTrigger;
-      const offset = bounds.left - track.getBoundingClientRect().left;
-      const progress = gsap.utils.clamp(0, 1, offset / (travel() || 1));
-      trigger.scroll(trigger.start + ((entranceDuration + progress) / (1 + entranceDuration)) * (trigger.end - trigger.start));
-     };
-     let lastTravel = travel();
-     let refreshFrame;
-     const layoutObserver = new ResizeObserver(() => {
-      const nextTravel = travel();
-      if (nextTravel === lastTravel) return;
-      lastTravel = nextTravel;
-      cancelAnimationFrame(refreshFrame);
-      refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
-     });
-     layoutObserver.observe(viewport);
-     cards.forEach(card => layoutObserver.observe(card));
-     track.addEventListener('focusin', showFocusedCard);
-     return () => {
-      layoutObserver.disconnect();
-      cancelAnimationFrame(refreshFrame);
-      track.removeEventListener('focusin', showFocusedCard);
-      ecosystem.classList.remove('ecosystem-pinned');
-     };
-    });
-   }
-
    ctx=gsap.context(()=>{
     const experienceSection = node.querySelector('.editorial-home .experience.section');
     if (experienceSection) {
@@ -456,6 +395,36 @@ export default function ContentPage(){
      reveal.to({}, {duration: 1}, '>');
     }
 
+    if (serviceRows.length) {
+     const ecosystem = node.querySelector('#ecosystem');
+     const heading = ecosystem.querySelector('.editorial-heading');
+     const title = heading.querySelector('h2');
+     const details = heading.querySelectorAll('.kicker, p');
+     const intro = gsap.timeline({
+      scrollTrigger: {
+       trigger: ecosystem,
+       start: 'top 90%',
+       end: 'top 10%',
+       scrub: true,
+       invalidateOnRefresh: true,
+      },
+     });
+
+     intro.fromTo(title, {
+      x: () => Math.max(0, (heading.clientWidth - title.offsetWidth) / 2),
+      autoAlpha: 0,
+     }, {autoAlpha: 1, duration: 0.2, ease: 'none'}, 0);
+     intro.to(title, {x: 0, duration: 0.65, ease: 'power2.inOut'}, 0.3);
+     intro.fromTo(details, {autoAlpha: 0, y: 10}, {
+      autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.08, ease: 'none',
+     }, 0.56);
+
+     serviceRows.forEach((row, index) => {
+      intro.fromTo(row, {autoAlpha: 0, y: 24}, {
+       autoAlpha: 1, y: 0, duration: 0.34, ease: 'power1.out',
+      }, 0.72 + index * 0.38);
+     });
+    }
     gsap.from('.hero .kicker,.hero h1,.hero-aside,.hero-center .micro-label,.hero-center p',{y:40,autoAlpha:0,duration:1,stagger:.13,ease:'power3.out',clearProps:'all'});
     gsap.utils.toArray('[data-reveal]:not(.experience-card)').forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:'top 90%',once:true},autoAlpha:0,y:42,duration:.8,ease:'power2.out',clearProps:'all'}));
     gsap.utils.toArray('[data-stagger]').forEach(group=>gsap.from(group.children,{scrollTrigger:{trigger:group,start:'top 90%',once:true},autoAlpha:0,y:40,duration:.8,stagger:.1,ease:'power2.out',clearProps:'all'}));

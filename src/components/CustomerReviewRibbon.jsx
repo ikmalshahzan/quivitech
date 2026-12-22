@@ -43,7 +43,7 @@ export default function CustomerReviewRibbon() {
     setSelected(current => current === index ? null : index);
    }}
   >
-   {entry.sample && <span className="review-sample-label">Sample review</span>}
+   
    {entry.excerpt}
   </button>
  );
@@ -88,7 +88,7 @@ export default function CustomerReviewRibbon() {
      </article>
     )}
    </div>
-   <div className="review-ribbon-crossing">
+   <div className="review-ribbon-crossing"><div className="review-emotions" aria-hidden="true"><div className="review-emotions-track">{[0, 1].map(copy => <div className="review-emotions-group" key={copy}>{["Loved it", "So happy", "Impressed", "Thank you", "Delighted", "Fantastic"].map(word => <span key={word}>{word} ✦ </span>)}</div>)}</div></div>
     <div className="review-ribbon-viewport">
      <div className="review-ribbon-track">
       <div className="review-ribbon-group">{renderGroup(false)}</div>
