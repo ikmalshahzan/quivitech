@@ -1,3 +1,4 @@
+import ExperienceJourney from './ExperienceJourney';
 import { SplitText } from 'gsap/SplitText';
 import Swiper from 'swiper';
 import { Navigation, Pagination, A11y } from 'swiper/modules';
@@ -19,6 +20,7 @@ const contentIcons = {Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Cpu, 
 
 const contentOptions = {
  replace: ({attribs}) => {
+  if (attribs?.id === 'experience') return <ExperienceJourney />;
   if (attribs?.class?.split(' ').includes('site-cta-section')) return <Closing />;
   if (attribs && Object.hasOwn(attribs, 'data-customer-review-ribbon')) return <CustomerReviewRibbon />;
   if (attribs && Object.hasOwn(attribs, 'data-contact-channels')) return <ContactChannels />;
@@ -386,22 +388,83 @@ export default function ContentPage(){
      gsap.set(statement, {display: 'grid'});
      gsap.set([first, second], {gridArea: '1 / 1', marginTop: 0});
      gsap.set([...firstChars, ...secondChars], {opacity: 0});
-     const reveal = gsap.timeline({
-      scrollTrigger: {
-       trigger: section,
-       start: () => `top ${header.offsetHeight}px`,
-       end: () => `+=${Math.round(window.innerHeight * 2.4)}`,
-       pin: true,
-       scrub: true,
-       refreshPriority: 2,
-      },
+     const firstImage = section.querySelector('.journey-image-first');
+     const secondImage = section.querySelector('.journey-image-second');
+     const firstReveal = gsap.timeline({paused: true})
+      .set(first, {opacity: 1})
+      .to(firstChars, {opacity: 1, duration: 0.01, stagger: {amount: 0.55}, ease: 'none'});
+     const secondReveal = gsap.timeline({paused: true})
+      .to(first, {opacity: 0, duration: 0.22})
+      .to(firstImage, {opacity: 0, duration: 0.3}, 0)
+      .to(secondImage, {opacity: 1, duration: 0.3}, 0)
+      .to(secondChars, {opacity: 1, duration: 0.01, stagger: {amount: 0.55}, ease: 'none'}, 0.22);
+     let stage = -1;
+     const showStage = next => {
+      if (stage === next) return;
+      stage = next;
+      if (next === 1) {
+       firstReveal.progress(1).pause();
+       secondReveal.play();
+      } else if (next === 0) {
+       secondReveal.reverse();
+       firstReveal.play();
+      } else {
+       secondReveal.pause(0);
+       firstReveal.reverse();
+      }
+     };
+     const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: () => 'top ' + header.offsetHeight + 'px',
+      end: () => '+=' + Math.round(window.innerHeight * 1.5),
+      pin: true,
+      refreshPriority: 2,
+      onUpdate: self => showStage(self.progress > 0.55 ? 1 : self.progress > 0.015 ? 0 : -1),
      });
-     reveal.to(firstChars, {opacity: 1, duration: 0.01, stagger: {amount: 1.2}, ease: 'none'}, 0);
-     reveal.to(first, {opacity: 0, duration: 0.35, ease: 'sine.inOut'}, 2.25);
-     reveal.to(section.querySelector('.journey-image-first'), {opacity: 0, duration: 0.35}, 2.25);
-     reveal.to(section.querySelector('.journey-image-second'), {opacity: 1, duration: 0.35}, 2.25);
-     reveal.to(secondChars, {opacity: 1, duration: 0.01, stagger: {amount: 1.35}, ease: 'none'}, 2.6);
-     reveal.to({}, {duration: 1}, '>');
+     let wheelLocked = false, wheelTimer, touchY = null;
+     const advance = (direction, delta = 0) => {
+      const y = window.scrollY;
+      const at = y >= trigger.start - 2 && y <= trigger.end + 2;
+      const crossing = direction > 0 && y < trigger.start && y + Math.abs(delta) >= trigger.start;
+      if (!at && !crossing) return false;
+      const current = crossing ? -1 : stage;
+      const next = current + direction;
+      if (next < -1 || next > 1) return false;
+      const position = next === -1 ? trigger.start + 1 :
+       next === 0 ? trigger.start + (trigger.end - trigger.start) * 0.45 : trigger.end - 1;
+      trigger.scroll(position);
+      ScrollTrigger.update();
+      showStage(next);
+      return true;
+     };
+     const onWheel = event => {
+      if (event.ctrlKey || Math.abs(event.deltaY) < 2) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+      if (wheelLocked) {
+       event.preventDefault();
+       clearTimeout(wheelTimer);
+       wheelTimer = setTimeout(() => { wheelLocked = false; }, 280);
+       return;
+      }
+      if (advance(Math.sign(delta), delta)) {
+       event.preventDefault();
+       wheelLocked = true;
+       wheelTimer = setTimeout(() => { wheelLocked = false; }, 280);
+      }
+     };
+     window.addEventListener('wheel', onWheel, {passive: false, signal});
+     window.addEventListener('touchstart', event => { touchY = event.touches[0]?.clientY ?? null; }, {passive: true, signal});
+     window.addEventListener('touchmove', event => {
+      if (touchY === null) return;
+      const delta = touchY - event.touches[0].clientY;
+      const at = scrollY >= trigger.start - 2 && scrollY <= trigger.end + 2;
+      if (at && Math.abs(delta) > 35) {
+       if (advance(Math.sign(delta))) event.preventDefault();
+       touchY = null;
+      }
+     }, {passive: false, signal});
+     window.addEventListener('touchend', () => { touchY = null; }, {passive: true, signal});
+     signal.addEventListener('abort', () => { clearTimeout(wheelTimer); }, {once: true});
     }
 
     if (serviceRows.length) {

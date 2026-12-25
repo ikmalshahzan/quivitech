@@ -8,5 +8,6 @@ import CraftLanding, {GuidePage, WikiPage} from './components/CraftLanding';
 import './styles/site.css';
 import './styles/react.css';
 import './styles/buttons.css';
+import './styles/experience-journey.css';
 const Router = import.meta.env.MODE === 'pages' ? HashRouter : BrowserRouter;
 createRoot(document.getElementById('root')).render(<React.StrictMode><Router><Routes><Route element={<Layout/>}><Route path="/about" element={<AboutPage/>}/><Route path="/quivicraft" element={<CraftLanding/>}/><Route path="/quivicraft/guide" element={<GuidePage/>}/><Route path="/quivicraft/guide/:category" element={<GuidePage/>}/><Route path="/quiviepedia/pc-sizes" element={<WikiPage/>}/><Route path="/quiviepedia" element={<WikiPage/>}/><Route path="*" element={<ContentPage/>}/></Route></Routes></Router></React.StrictMode>);

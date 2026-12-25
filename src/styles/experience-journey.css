@@ -1,0 +1,19 @@
+/* Four acts, visible together. */
+.experience-journey{background:linear-gradient(180deg,#f8f8f8 0%,#eeedeb 100%);padding:clamp(72px,9vw,140px) 0}
+.journey-heading{max-width:760px;margin-bottom:clamp(38px,5vw,76px)}
+.journey-heading h2{margin:12px 0 16px}
+.journey-heading p{font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:#595654;max-width:620px;margin:0}
+.journey-acts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);padding:0;margin:0;list-style:none}
+.journey-acts:before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:#c5b6ad}
+.journey-act{position:relative;min-width:0}
+.journey-act-marker{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#805a51;color:#fff;font-size:13px;font-weight:700;border:4px solid #eeedeb;margin:0 0 20px -4px;box-sizing:content-box;width:34px;height:34px}
+.journey-act-photo{aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#d9d3cf}
+.journey-act-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
+.journey-act:hover .journey-act-photo img{transform:scale(1.035)}
+.journey-act-copy{padding:20px 2px 0}
+.journey-act-label{font-size:11px;font-weight:700;letter-spacing:.16em;color:#805a51}
+.journey-act-copy h3{font:700 clamp(23px,2.35vw,36px)/1.12 'Syne',Poppins,sans-serif;letter-spacing:-.055em;margin:8px 0 12px}
+.journey-act-copy p{font-size:clamp(14px,1.1vw,16px);line-height:1.65;color:#55514e;margin:0}
+@media(max-width:1000px){.journey-acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}.journey-acts:before{display:none}.journey-act-marker{margin-bottom:12px}}
+@media(max-width:560px){.experience-journey{padding:64px 0}.journey-heading{margin-bottom:30px}.journey-acts{display:block;padding-left:36px}.journey-acts:before{display:block;left:14px;right:auto;top:0;bottom:0;width:1px;height:auto}.journey-act{margin-bottom:30px}.journey-act:last-child{margin-bottom:0}.journey-act-marker{position:absolute;left:-36px;top:0;width:22px;height:22px;font-size:10px;border-width:3px;margin:0}.journey-act-photo{aspect-ratio:16/9;border-radius:12px}.journey-act-copy{padding-top:14px}.journey-act-copy h3{margin:5px 0 8px}}
+@media(prefers-reduced-motion:reduce){.journey-act-photo img{transition:none}}
